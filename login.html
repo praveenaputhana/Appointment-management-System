@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hospital Login</title>
+<style>
+body{
+font-family: Arial;
+background:#f4f9ff;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.login-box{
+background:white;
+padding:30px;
+border-radius:8px;
+box-shadow:0 0 10px #ccc;
+width:300px;
+text-align:center;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+button{
+width:100%;
+padding:10px;
+background:#0077b6;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+button:hover{
+background:#023e8a;
+}
+
+#error{
+color:red;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+<h2>Hospital Login</h2>
+
+<form onsubmit="login(event)">
+
+<input type="text" id="username" placeholder="Enter Username" required>
+
+<input type="password" id="password" placeholder="Enter Password" required>
+
+<button type="submit">Login</button>
+
+<p id="error"></p>
+
+</form>
+
+</div>
+
+<script>
+
+function login(event){
+
+event.preventDefault();
+
+var user=document.getElementById("username").value;
+var pass=document.getElementById("password").value;
+
+if(user=="admin" && pass=="1234")
+{
+alert("Login Successful");
+window.location="index.html";
+}
+else
+{
+document.getElementById("error").innerText="Invalid Username or Password";
+}
+
+}
+
+</script>
+
+</body>
+</html>
